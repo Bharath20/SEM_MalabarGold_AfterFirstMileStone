@@ -1339,7 +1339,7 @@ public class NormalSalesReturnGoldSilverReturnSaleCounter extends BasePge {
 			}
 			
 			Thread.sleep(2000);
-			base.buttonClick(LoginPageObj.Btn_SignInButton("Stock Summary"));
+			base.excuteJsClick(LoginPageObj.Btn_SignInButton("Stock Summary"));
 			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 			base.buttonClick(NormalSalesReturnGoldSilverReturnSaleCounterObj.Cb_MetalType("Gold"));
 			Thread.sleep(2000);		
