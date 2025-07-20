@@ -41,8 +41,8 @@ public class Login extends BasePge {
 	public void loginToApplication(String UserName, String Password) throws InterruptedException
 	{
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(90));
-		base.setZoom(driver, 65);
 		wait.until(ExpectedConditions.visibilityOfElementLocated(LoginPageObj.Btn_SingnIn("nextButton")));
+		base.setZoom(driver, 65);
 		base.buttonClick(LoginPageObj.Btn_SingnIn("nextButton"));
 		base.setZoom(driver, 65);
 		wait.until(ExpectedConditions.visibilityOfElementLocated(LoginPageObj.Btn_SingnIn("activateButton")));

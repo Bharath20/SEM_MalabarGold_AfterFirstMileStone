@@ -168,7 +168,7 @@ public class PdfUtilities {
 		String DownloadDir = System.getProperty("user.dir") + "\\Invoices";
 
 		// Wait for download to complete
-		Thread.sleep(5000);
+		Thread.sleep(30000);
 
 		// Get all PDF files
 		File Dir = new File(DownloadDir);

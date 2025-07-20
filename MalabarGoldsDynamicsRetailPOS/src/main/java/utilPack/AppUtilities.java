@@ -484,7 +484,7 @@ public class AppUtilities  {
 			DataMap.put("SKU_" + SkuNumber + "_SKUName", base.GetText(NormalSaleGoldAndSilverObj.Ele_SKUHeader("text: SectionHeader")));
 
 			// Step 13: Click the "Estimation" button again (final confirmation)
-			wait.until(ExpectedConditions.elementToBeClickable(NormalSaleGoldAndSilverObj.Btn_Estimation("win-disposable win-command AppBarCommand iconAdd"))).click();
+			wait.until(ExpectedConditions.visibilityOfElementLocated(NormalSaleGoldAndSilverObj.Btn_Estimation("win-disposable win-command AppBarCommand iconAdd"))).click();
 
 			// Step 14: If first SKU, reset zoom and focus on first SKU box
 			if (SkuNumber == 1) {
@@ -1612,7 +1612,7 @@ public ReturnDetails ReturnMultipleProductsWithDetails(String ReceiptNo, List<St
 			boolean SkuCategorized = false;
 
 			System.out.println("Selected sku " + Sku);
-
+			Thread.sleep(3000);
 			base.excuteJsClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconShop"));
 			
 			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
