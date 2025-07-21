@@ -1612,9 +1612,12 @@ public ReturnDetails ReturnMultipleProductsWithDetails(String ReceiptNo, List<St
 			boolean SkuCategorized = false;
 
 			System.out.println("Selected sku " + Sku);
-			Thread.sleep(3000);
-			base.excuteJsClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconShop"));
-			
+//			Thread.sleep(3000);
+//			base.excuteJsClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconShop"));
+			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton expandedNavButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
+			Thread.sleep(2000);
+			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Transaction("h5 textLeft centerY", "Transaction"));
+ 
 			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
 			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_AddtoCart("h1 marginBottom0 button-content-abc primaryFontColor"));
 			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -1671,7 +1674,7 @@ public ReturnDetails ReturnMultipleProductsWithDetails(String ReceiptNo, List<St
 			}
 
 			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton expandedNavButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
-			Thread.sleep(1000);
+			Thread.sleep(2000);
 			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Transaction("h5 textLeft centerY", "Transaction"));
 		}
 		// Final categorized map

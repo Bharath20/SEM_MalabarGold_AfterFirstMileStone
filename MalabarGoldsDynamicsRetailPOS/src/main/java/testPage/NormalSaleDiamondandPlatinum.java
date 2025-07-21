@@ -985,7 +985,7 @@ public class NormalSaleDiamondandPlatinum extends BasePge {
 																	NormalSaleDiamondandPlatinumTestData.TC08_skuCountPerCategory);
 		System.out.println("PlatinumSkus "+PlatinumSkus);
 		base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton expandedNavButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
-		Thread.sleep(1000);
+		Thread.sleep(2000);
 		base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Transaction("h5 textLeft centerY", "Transaction"));
 
 		List<String> NormalPlatinum = PlatinumSkus.get("NORMAL");
@@ -1115,13 +1115,13 @@ public class NormalSaleDiamondandPlatinum extends BasePge {
 		System.out.println("PDF INVOICE NO:-"+PdfInvoiceNo);
 		base.buttonClick(LoginPageObj.Btn_SignInButton("Close"));
 
-//		//Sales return and counter in flow
-//		appUtils.SalesReturnFlow(NormalSaleDiamondandPlatinumTestData.TC08_CustomerId, PdfInvoiceNo,NormalSaleDiamondandPlatinumTestData.TC08_ReturnProducts);
-//		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
-//		appUtils.CounterFlow(NormalSaleDiamondandPlatinumTestData.TC08_ToCounter,
-//				NormalSaleDiamondandPlatinumTestData.TC08_MetalType,
-//				SkuList ,
-//				Utility_TestData.Terminal);
+		//Sales return and counter in flow
+		appUtils.SalesReturnFlow(NormalSaleDiamondandPlatinumTestData.TC08_CustomerId, PdfInvoiceNo,NormalSaleDiamondandPlatinumTestData.TC08_ReturnProducts);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
+		appUtils.CounterFlow(NormalSaleDiamondandPlatinumTestData.TC08_ToCounter,
+				NormalSaleDiamondandPlatinumTestData.TC08_MetalType,
+				SkuList ,
+				Utility_TestData.Terminal);
 		pdfUtils.DeleteAllPDFFilesInInvoiceFolder();
 	}
 
