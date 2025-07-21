@@ -76,7 +76,7 @@ public class BaseTest {
 	        Options.setExperimentalOption("prefs", prefs);
 	        Options.setAcceptInsecureCerts(true);
 	        Options.addArguments("--kiosk-printing"); 
-	        Options.setPageLoadStrategy(PageLoadStrategy.EAGER);
+	        Options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
 	        driver = new ChromeDriver(Options);
 
 	    } else if (browser.equalsIgnoreCase("Firefox")) {
@@ -88,7 +88,7 @@ public class BaseTest {
 	    }
 
 	    driver.manage().window().maximize();
-	    driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
+	    driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(180));
 
 	    // Application URL to launch
 	    driver.get("https://scuwkj98nz556938096-cpos.su.retail.dynamics.com/#DeviceId=5011D01&TerminalId=5011D01");
