@@ -1335,238 +1335,176 @@ public class NormalSalesReturnGoldSilverReturnSaleCounter extends BasePge {
 	}
 
 	///<Summary>
-	/// TestCase:Counter in the sales returned SKU and verify stock summary and stock details reports
-	/// Automation ID: TC17
-	/// Pre-Condition: NormalSale and SalesReturn
-	/// Author: Gokul.P
-	///</Summary>
+		/// TestCase:Counter in the sales returned SKU and verify stock summary and stock details reports
+		/// Automation ID: TC17
+		/// Pre-Condition: NormalSale and SalesReturn
+		/// Author: Gokul.P
+		///</Summary>
 
-	public void TC17_NormalSalesReturnGoldSilverReturnSaleCounter() throws Exception
-	{
-		//Pre-requisite
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(50));
-		WebDriverWait HamBurgerWait = new WebDriverWait(driver, Duration.ofSeconds(5));
-		Map<String,Object> InvoiceSkuPurityAndProduct=appUtils.GetInvoiceNoSkuPurityAndProductAfterNormalSale(NormalSalesReturnGoldSilverReturnSaleCounterTestData.TC17_CustomerID,NormalSalesReturnGoldSilverReturnSaleCounterTestData.CounterTransfer);	
-		String InvoiceNo=(String) InvoiceSkuPurityAndProduct.get("Invoice");
-		List<String> TC17_SkuList=(List<String>) InvoiceSkuPurityAndProduct.get("SKU");
-		String TC17_Purity=(String) InvoiceSkuPurityAndProduct.get("Purity");
-		String TC17_Product=(String) InvoiceSkuPurityAndProduct.get("ProductCode");
-
-		appUtils.SalesReturnFlow(NormalSalesReturnGoldSilverReturnSaleCounterTestData.TC17_CustomerID, InvoiceNo, NormalSalesReturnGoldSilverReturnSaleCounterTestData.TC17_ReturnProducts);
-
-		Thread.sleep(5000);
-		//			Boolean MenuVisibility = false;
-		//			try {
-		//				if(HamBurgerWait.until(ExpectedConditions.visibilityOfElementLocated(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconShop")))!=null)
-		//				{
-		//				 MenuVisibility = true;
-		//				}
-		//			}catch(Exception e)
-		//			{
-		//				System.out.println(e);
-		//			}
-		//			
-		//			if(MenuVisibility)
-		//			{
-		//				base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton expandedNavButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
-		//			}else {base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));}
-		//			
-		//			Thread.sleep(3000);
-		//			 base.excuteJsClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconHome"));
-		//			
-		//			Thread.sleep(3000);
-		//			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_return("POS Reports"));
-
-		try {
-			if (HamBurgerWait.until(ExpectedConditions.visibilityOfElementLocated(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconShop"))) != null) 
-			{
-				Thread.sleep(3000);
-				base.excuteJsClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconHome"));
-			}
-		} catch (Exception e) {
-			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation(
-					"headerSplitViewToggleButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
-			Thread.sleep(3000);
-			base.excuteJsClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconHome"));
-		}
-
-		Thread.sleep(2000);
-		base.excuteJsClick(LoginPageObj.Btn_SignInButton("Stock Summary"));
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		base.buttonClick(NormalSalesReturnGoldSilverReturnSaleCounterObj.Cb_MetalType("Gold"));
-		Thread.sleep(2000);		
-		base.excuteJsClick(NormalSaleGoldAndSilverObj.Btn_ViewMore("win-commandingsurface-ellipsis win-appbar-ellipsis"));
-		base.buttonClick(NormalSaleGoldAndSilverObj.Btn_MenuBarOptions("saveBarCommandCommand"));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
-		String StockSummaryAfterSalesReturnPdfName = PdfUtilities.DownloadAndRenameLatestPDF("Stock Summary");
-		String PdfPathAfterSalesReturn = System.getProperty("user.dir") + "\\Invoices\\" + StockSummaryAfterSalesReturnPdfName;
-		String OnHandSkuTotalPiecesInStockSummary =pdfUtils.StockSummary(PdfPathAfterSalesReturn,"On-hand SKU","Gold",TC17_Product,TC17_Purity);      
-		int OnHandSkuPiecesCount= Integer.parseInt(OnHandSkuTotalPiecesInStockSummary);
-		String SaleReturnSkuTotalPiecesInStockSummary=pdfUtils.StockSummary(PdfPathAfterSalesReturn,"Sales Return SKU","Sales Return",TC17_Product,TC17_Purity);
-		int SaleReturnSkuTotalPiece=Integer.parseInt(SaleReturnSkuTotalPiecesInStockSummary);
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
-		base.excuteJsClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton expandedNavButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
-		Thread.sleep(2000);
-
-		// 2. Click on Transaction button
-		base.excuteJsClick(NormalSaleGoldAndSilverObj.Btn_Transaction("h5 textLeft centerY","Transaction"));
-
-		// 3. Click on Purchase button
-		base.buttonClick(LoginPageObj.Edt_AlertText("Purchase"));
-
-		//4. Click on counter transfer button
-		base.buttonClick(LoginPageObj.Edt_AlertText("Counter Transfer"));
-
-		for(int SkuCount =0; SkuCount < TC17_SkuList.size();SkuCount++)
+		public void TC17_NormalSalesReturnGoldSilverReturnSaleCounter() throws Exception
 		{
-			//Click in Transfer Type,FromCounter,ToCounter,MetalType,Ship,InterReceiptSearch,Receive
-			base.buttonClick(NormalSaleGoldAndSilverObj.Sel_DepositType("TransferType"));
+			//Pre-requisite
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(50));
+			WebDriverWait HamBurgerWait = new WebDriverWait(driver, Duration.ofSeconds(5));
+			Map<String,Object> InvoiceSkuPurityAndProduct=appUtils.GetInvoiceNoSkuPurityAndProductAfterNormalSale(NormalSalesReturnGoldSilverReturnSaleCounterTestData.TC17_CustomerID,NormalSalesReturnGoldSilverReturnSaleCounterTestData.CounterTransfer);	
+			String InvoiceNo=(String) InvoiceSkuPurityAndProduct.get("Invoice");
+			List<String> TC17_SkuList=(List<String>) InvoiceSkuPurityAndProduct.get("SKU");
+			String TC17_Purity=(String) InvoiceSkuPurityAndProduct.get("Purity");
+			String TC17_Product=(String) InvoiceSkuPurityAndProduct.get("ProductCode");
+
+			appUtils.SalesReturnFlow(NormalSalesReturnGoldSilverReturnSaleCounterTestData.TC17_CustomerID, InvoiceNo, NormalSalesReturnGoldSilverReturnSaleCounterTestData.TC17_ReturnProducts);
+
+			Thread.sleep(5000);
+			appUtils.HamBurgerButtonClick("iconHome");
 			Thread.sleep(2000);
-
-			//5. Select transfer type as Inter
-			base.selectorByVisibleText(NormalSaleGoldAndSilverObj.Sel_DepositType("TransferType"), "Inter");
-
-			//6. Select from counter as sales return
-			base.buttonClick(NormalSaleGoldAndSilverObj.Sel_DepositType("FromCounter"));
-			base.selectorByVisibleText(NormalSaleGoldAndSilverObj.Sel_DepositType("FromCounter"), "Sales Return");	
-
-			//7. Select to counter and metal type
-			base.buttonClick(NormalSaleGoldAndSilverObj.Sel_DepositType("ToCounter"));		
-			base.selectorByVisibleText(NormalSaleGoldAndSilverObj.Sel_DepositType("ToCounter"), NormalSalesReturnGoldSilverReturnSaleCounterTestData.TC17_ToCounter);
-			base.buttonClick(NormalSaleGoldAndSilverObj.Sel_DepositType("MetalType"));
-			base.selectorByVisibleText(NormalSaleGoldAndSilverObj.Sel_DepositType("MetalType"), NormalSalesReturnGoldSilverReturnSaleCounterTestData.TC17_MetalType);
-
-			//8. Search product and click on enter
-			base.setData(NormalSaleGoldAndSilverObj.Ele_Name("Product"), TC17_SkuList.get(SkuCount));
-			base.pressKey(NormalSaleGoldAndSilverObj.Ele_Name("Product"), "ENTER");
-			Thread.sleep(2000);
-
-			//9. click on ship button
+			base.buttonClick(LoginPageObj.Btn_SignInButton("Stock Summary"));
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			base.buttonClick(NormalSalesReturnGoldSilverReturnSaleCounterObj.Cb_MetalType("Gold"));
+			Thread.sleep(2000);		
 			base.excuteJsClick(NormalSaleGoldAndSilverObj.Btn_ViewMore("win-commandingsurface-ellipsis win-appbar-ellipsis"));
-			base.buttonClick(LoginPageObj.Edt_Alert("Ship"));
-			base.buttonClick(LoginPageObj.Btn_SignInButton("OK"));
-			Thread.sleep(2000);
-
-			// 10. Again Select transfer type as Inter
-			base.buttonClick(NormalSaleGoldAndSilverObj.Sel_DepositType("TransferType"));
-			base.selectorByVisibleText(NormalSaleGoldAndSilverObj.Sel_DepositType("TransferType"), "Inter");
-
-			//11.Click on search button
-			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_ViewMore("win-commandingsurface-ellipsis win-appbar-ellipsis"));
-			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("win-disposable win-command AppBarCommand iconSearch"));
-			Thread.sleep(2000);
-
-			//12.Click on inter receipt Search button
-			base.buttonClick(LoginPageObj.Edt_AlertText("Inter receipt search"));
-
-			//13.  Select device id
-			//Expected: Verify already shipped sku can only be received
-			List<WebElement> AllElements = base.GetElement(NormalSalesReturnGoldSilverReturnSaleCounterObj.Ele_RecipetNumber());	
-			for (WebElement Receipt : AllElements)
-			{  
-				String ReceiptNumber = Receipt.getText();
-				if (ReceiptNumber.contains(UtilityTestData.Terminal)) {
-					Receipt.click();
-					Thread.sleep(2000);
-					String SkuText=base.GetText(NormalSalesReturnGoldSilverReturnSaleCounterObj.Txt_Sku("wrapTextWithoutHyphen"));
-					if(SkuText.contains(TC17_SkuList.get(SkuCount)))
-					{
-						String[] lines = SkuText.split("\\r?\\n");
-						for (int i = 0; i < lines.length; i++)
-						{
-							if (lines[i].contains("SKU details") && i + 1 < lines.length) {
-								String ExpectedSku = lines[i + 1].trim();
-								String AcutalSKUInCounterTransferPage=TC17_SkuList.get(SkuCount);
-								asrt.assertEquals(ExpectedSku, AcutalSKUInCounterTransferPage,"The already shipped SKU in the Counter Transfer page is not shipped is not correctly: Expected: "+ExpectedSku+" Actual "+ AcutalSKUInCounterTransferPage+"");
-								break;
-							}						
-						}						
-						base.buttonClick(LoginPageObj.Btn_SingnIn("Button1Close"));
-						break;
-					}
-					else{base.buttonClick(NormalSalesReturnGoldSilverReturnSaleCounterObj.Btn_ReciptClose());}
-				}
-			}
-
-			//14.Click on receieve button
-			base.buttonClick(LoginPageObj.Btn_SingnIn("Button1"));
+			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_MenuBarOptions("saveBarCommandCommand"));
+			wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
+			String StockSummaryAfterSalesReturnPdfName = PdfUtilities.DownloadAndRenameLatestPDF("Stock Summary");
+			String PdfPathAfterSalesReturn = System.getProperty("user.dir") + "\\Invoices\\" + StockSummaryAfterSalesReturnPdfName;
+			String OnHandSkuTotalPiecesInStockSummary =pdfUtils.StockSummary(PdfPathAfterSalesReturn,"On-hand SKU","Gold",TC17_Product,TC17_Purity);      
+			int OnHandSkuPiecesCount= Integer.parseInt(OnHandSkuTotalPiecesInStockSummary);
+			String SaleReturnSkuTotalPiecesInStockSummary=pdfUtils.StockSummary(PdfPathAfterSalesReturn,"Sales Return SKU","Sales Return",TC17_Product,TC17_Purity);
+			int SaleReturnSkuTotalPiece=Integer.parseInt(SaleReturnSkuTotalPiecesInStockSummary);
 			wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
 			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
-			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_ViewMore("win-commandingsurface-ellipsis win-appbar-ellipsis"));
-			base.buttonClick(NormalSalesReturnGoldSilverReturnSaleCounterObj.Btn_Receive("Receive"));
-			base.buttonClick(LoginPageObj.Btn_SignInButton("OK"));
-			Thread.sleep(2000);		
-		}
+			base.excuteJsClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton expandedNavButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
+			Thread.sleep(2000);
 
-		//15. Click on home button
+			// 2. Click on Transaction button
+			base.excuteJsClick(NormalSaleGoldAndSilverObj.Btn_Transaction("h5 textLeft centerY","Transaction"));
 
-		//			 MenuVisibility = false;
-		//			try {
-		//				if(HamBurgerWait.until(ExpectedConditions.visibilityOfElementLocated(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconShop")))!=null)
-		//				{
-		//				 MenuVisibility = true;
-		//				}
-		//			}catch(Exception e)
-		//			{
-		//				System.out.println(e);
-		//			}
-		//			
-		//			if(MenuVisibility)
-		//			{
-		//				base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton expandedNavButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
-		//			}else {base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));}
-		//			
-		//base.actionClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconHome"));
+			// 3. Click on Purchase button
+			base.buttonClick(LoginPageObj.Edt_AlertText("Purchase"));
 
-		try {
-			if (HamBurgerWait.until(ExpectedConditions.visibilityOfElementLocated(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconShop"))) != null) 
+			//4. Click on counter transfer button
+			base.buttonClick(LoginPageObj.Edt_AlertText("Counter Transfer"));
+
+			for(int SkuCount =0; SkuCount < TC17_SkuList.size();SkuCount++)
 			{
-				Thread.sleep(3000);
-				base.excuteJsClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconHome"));
+				//Click in Transfer Type,FromCounter,ToCounter,MetalType,Ship,InterReceiptSearch,Receive
+				base.buttonClick(NormalSaleGoldAndSilverObj.Sel_DepositType("TransferType"));
+				Thread.sleep(2000);
+
+				//5. Select transfer type as Inter
+				base.selectorByVisibleText(NormalSaleGoldAndSilverObj.Sel_DepositType("TransferType"), "Inter");
+
+				//6. Select from counter as sales return
+				base.buttonClick(NormalSaleGoldAndSilverObj.Sel_DepositType("FromCounter"));
+				base.selectorByVisibleText(NormalSaleGoldAndSilverObj.Sel_DepositType("FromCounter"), "Sales Return");	
+
+				//7. Select to counter and metal type
+				base.buttonClick(NormalSaleGoldAndSilverObj.Sel_DepositType("ToCounter"));		
+				base.selectorByVisibleText(NormalSaleGoldAndSilverObj.Sel_DepositType("ToCounter"), NormalSalesReturnGoldSilverReturnSaleCounterTestData.TC17_ToCounter);
+				base.buttonClick(NormalSaleGoldAndSilverObj.Sel_DepositType("MetalType"));
+				base.selectorByVisibleText(NormalSaleGoldAndSilverObj.Sel_DepositType("MetalType"), NormalSalesReturnGoldSilverReturnSaleCounterTestData.TC17_MetalType);
+
+				//8. Search product and click on enter
+				base.setData(NormalSaleGoldAndSilverObj.Ele_Name("Product"), TC17_SkuList.get(SkuCount));
+				base.pressKey(NormalSaleGoldAndSilverObj.Ele_Name("Product"), "ENTER");
+				Thread.sleep(2000);
+
+				//9. click on ship button
+				base.excuteJsClick(NormalSaleGoldAndSilverObj.Btn_ViewMore("win-commandingsurface-ellipsis win-appbar-ellipsis"));
+				base.buttonClick(LoginPageObj.Edt_Alert("Ship"));
+				base.buttonClick(LoginPageObj.Btn_SignInButton("OK"));
+				Thread.sleep(2000);
+
+				// 10. Again Select transfer type as Inter
+				base.buttonClick(NormalSaleGoldAndSilverObj.Sel_DepositType("TransferType"));
+				base.selectorByVisibleText(NormalSaleGoldAndSilverObj.Sel_DepositType("TransferType"), "Inter");
+
+				//11.Click on search button
+				base.buttonClick(NormalSaleGoldAndSilverObj.Btn_ViewMore("win-commandingsurface-ellipsis win-appbar-ellipsis"));
+				base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("win-disposable win-command AppBarCommand iconSearch"));
+				Thread.sleep(2000);
+
+				//12.Click on inter receipt Search button
+				base.buttonClick(LoginPageObj.Edt_AlertText("Inter receipt search"));
+
+				//13.  Select device id
+				//Expected: Verify already shipped sku can only be received
+				List<WebElement> AllElements = base.GetElement(NormalSalesReturnGoldSilverReturnSaleCounterObj.Ele_RecipetNumber());	
+				for (WebElement Receipt : AllElements)
+				{  
+					String ReceiptNumber = Receipt.getText();
+					if (ReceiptNumber.contains(UtilityTestData.Terminal)) {
+						Receipt.click();
+						Thread.sleep(2000);
+						String SkuText=base.GetText(NormalSalesReturnGoldSilverReturnSaleCounterObj.Txt_Sku("wrapTextWithoutHyphen"));
+						if(SkuText.contains(TC17_SkuList.get(SkuCount)))
+						{
+							String[] lines = SkuText.split("\\r?\\n");
+							for (int i = 0; i < lines.length; i++)
+							{
+								if (lines[i].contains("SKU details") && i + 1 < lines.length) {
+									String ExpectedSku = lines[i + 1].trim();
+									String AcutalSKUInCounterTransferPage=TC17_SkuList.get(SkuCount);
+									asrt.assertEquals(ExpectedSku, AcutalSKUInCounterTransferPage,"The already shipped SKU in the Counter Transfer page is not shipped is not correctly: Expected: "+ExpectedSku+" Actual "+ AcutalSKUInCounterTransferPage+"");
+									break;
+								}						
+							}						
+							base.buttonClick(LoginPageObj.Btn_SingnIn("Button1Close"));
+							break;
+						}
+						else{base.buttonClick(NormalSalesReturnGoldSilverReturnSaleCounterObj.Btn_ReciptClose());}
+					}
+				}
+
+				//14.Click on receieve button
+				base.buttonClick(LoginPageObj.Btn_SingnIn("Button1"));
+				wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
+				driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
+				base.buttonClick(NormalSaleGoldAndSilverObj.Btn_ViewMore("win-commandingsurface-ellipsis win-appbar-ellipsis"));
+				base.buttonClick(NormalSalesReturnGoldSilverReturnSaleCounterObj.Btn_Receive("Receive"));
+				base.buttonClick(LoginPageObj.Btn_SignInButton("OK"));
+				Thread.sleep(2000);		
 			}
-		} catch (Exception e) {
-			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation(
-					"headerSplitViewToggleButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
+
+			//15. Click on home button
+			appUtils.HamBurgerButtonClick("iconShop");
+
+
+			//16. Click on POS report
 			Thread.sleep(3000);
-			base.excuteJsClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconHome"));
+			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_return("POS Reports"));
+			wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
+
+			// 17 . Click on stock summary
+			base.buttonClick(LoginPageObj.Btn_SignInButton("Stock Summary"));
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+			//18 Click on Metal Type
+			base.buttonClick(NormalSalesReturnGoldSilverReturnSaleCounterObj.Cb_MetalType("Gold"));
+			Thread.sleep(2000);
+
+			//19. Click on View Report
+			base.excuteJsClick(NormalSaleGoldAndSilverObj.Btn_ViewMore("win-commandingsurface-ellipsis win-appbar-ellipsis"));
+			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_MenuBarOptions("saveBarCommandCommand"));
+			wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
+
+			//20.Verify the counter
+			// Sales return, Counter in
+			//Expected:Verify the counter
+			// Sales return, Counter in	22		
+			int TotalCounterIn= TC17_SkuList.size();
+			int OnHandSKUPiecesAfterCounterIn=OnHandSkuPiecesCount+TotalCounterIn;
+			int	SaleReturnSKUTotalPieceAfterCounterIn=SaleReturnSkuTotalPiece-TotalCounterIn;
+			String OnHandSkuPieces= String.valueOf(OnHandSKUPiecesAfterCounterIn);
+			String SaleReturnSkuPieces=String.valueOf(SaleReturnSKUTotalPieceAfterCounterIn);
+			String PdfNameAfterCounterIn = PdfUtilities.DownloadAndRenameLatestPDF("Stock Summary_After_CounterIn");
+			String PdfPathAfterCounterIn = System.getProperty("user.dir") + "\\Invoices\\" + PdfNameAfterCounterIn;
+			String OnHandSKUTotalPieceAfterCounterIn =pdfUtils.StockSummary(PdfPathAfterCounterIn,"On-hand SKU","Gold",TC17_Product,TC17_Purity);  
+			asrt.assertEquals(OnHandSkuPieces, OnHandSKUTotalPieceAfterCounterIn,"The total pieces after counter in the stock summary is not equal as expected:  Expected: "+OnHandSkuPieces+" but Actual: "+OnHandSKUTotalPieceAfterCounterIn+"");
+			String SaleReturnSKUTotalPiecesAfterCounterIn=pdfUtils.StockSummary(PdfPathAfterCounterIn,"Sales Return SKU","Sales Return",TC17_Product,TC17_Purity);
+			asrt.assertEquals(SaleReturnSkuPieces, SaleReturnSKUTotalPiecesAfterCounterIn,"");	
+			pdfUtils.DeleteAllPDFFilesInInvoiceFolder();
 		}
-
-		//16. Click on POS report
-		Thread.sleep(3000);
-		base.buttonClick(NormalSaleGoldAndSilverObj.Btn_return("POS Reports"));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
-
-		// 17 . Click on stock summary
-		base.buttonClick(LoginPageObj.Btn_SignInButton("Stock Summary"));
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-
-		//18 Click on Metal Type
-		base.buttonClick(NormalSalesReturnGoldSilverReturnSaleCounterObj.Cb_MetalType("Gold"));
-		Thread.sleep(2000);
-
-		//19. Click on View Report
-		base.excuteJsClick(NormalSaleGoldAndSilverObj.Btn_ViewMore("win-commandingsurface-ellipsis win-appbar-ellipsis"));
-		base.buttonClick(NormalSaleGoldAndSilverObj.Btn_MenuBarOptions("saveBarCommandCommand"));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
-
-		//20.Verify the counter
-		// Sales return, Counter in
-		//Expected:Verify the counter
-		// Sales return, Counter in	22		
-		int TotalCounterIn= TC17_SkuList.size();
-		int OnHandSKUPiecesAfterCounterIn=OnHandSkuPiecesCount+TotalCounterIn;
-		int	SaleReturnSKUTotalPieceAfterCounterIn=SaleReturnSkuTotalPiece-TotalCounterIn;
-		String OnHandSkuPieces= String.valueOf(OnHandSKUPiecesAfterCounterIn);
-		String SaleReturnSkuPieces=String.valueOf(SaleReturnSKUTotalPieceAfterCounterIn);
-		String PdfNameAfterCounterIn = PdfUtilities.DownloadAndRenameLatestPDF("Stock Summary_After_CounterIn");
-		String PdfPathAfterCounterIn = System.getProperty("user.dir") + "\\Invoices\\" + PdfNameAfterCounterIn;
-		String OnHandSKUTotalPieceAfterCounterIn =pdfUtils.StockSummary(PdfPathAfterCounterIn,"On-hand SKU","Gold",TC17_Product,TC17_Purity);  
-		asrt.assertEquals(OnHandSkuPieces, OnHandSKUTotalPieceAfterCounterIn,"The total pieces after counter in the stock summary is not equal as expected:  Expected: "+OnHandSkuPieces+" but Actual: "+OnHandSKUTotalPieceAfterCounterIn+"");
-		String SaleReturnSKUTotalPiecesAfterCounterIn=pdfUtils.StockSummary(PdfPathAfterCounterIn,"Sales Return SKU","Sales Return",TC17_Product,TC17_Purity);
-		asrt.assertEquals(SaleReturnSkuPieces, SaleReturnSKUTotalPiecesAfterCounterIn,"");	
-		pdfUtils.DeleteAllPDFFilesInInvoiceFolder();
-	}
+		
 	// <summary>
 	// Test Case Title : Sales Return Through Add to Estimate
 	// Automation ID : TC19

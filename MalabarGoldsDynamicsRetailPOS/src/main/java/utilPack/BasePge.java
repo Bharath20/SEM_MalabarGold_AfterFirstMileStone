@@ -1118,6 +1118,24 @@ public class BasePge {
 	        Select select = new Select(dropdownElement);
 	        return select.getFirstSelectedOption().getText();
   }
+  
+///<Summary>
+	///Method to try to perform any one of the click
+	///@Author: Gokul.P
+	///</Summary>
+	public void ClickCondition(By locator)
+	{
+		try
+		{
+			buttonClick(locator);
+		} catch (Exception e)
+		{
+			try
+			{
+				excuteJsClick(locator);
+			} catch (Exception ignored) {}
+		}
+	}
 	
 
 }

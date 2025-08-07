@@ -968,7 +968,7 @@ public class NormalSaleDiamondandPlatinum extends BasePge {
 		base.setZoom(driver, 60);
 
 		//Step 2 : Click on Transaction button
-		base.excuteJsClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconShop"));
+		appUtils.HamBurgerButtonClick("iconShop");
 
 		//Step 3 : Select the customer 		
 		// Step 4 : Click on add to estimate button
@@ -984,9 +984,6 @@ public class NormalSaleDiamondandPlatinum extends BasePge {
 		Map<String, List<String>> PlatinumSkus = appUtils.FetchPlatinumSkuWithDiffIngredients(ScannedSkus,
 																	NormalSaleDiamondandPlatinumTestData.TC08_skuCountPerCategory);
 		System.out.println("PlatinumSkus "+PlatinumSkus);
-		base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton expandedNavButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
-		Thread.sleep(2000);
-		base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Transaction("h5 textLeft centerY", "Transaction"));
 
 		List<String> NormalPlatinum = PlatinumSkus.get("NORMAL");
 		List<String> DualTonePlatinum = PlatinumSkus.get("DUAL");

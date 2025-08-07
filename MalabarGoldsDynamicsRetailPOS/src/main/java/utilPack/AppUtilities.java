@@ -244,7 +244,8 @@ public class AppUtilities  {
 
 			else if (numericAmount < 0.00){
 
-				base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Amnt("h1"));
+				//base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Amnt("h1"));
+				base.ClickCondition(NormalSaleGoldAndSilverObj.Btn_Amnt("h1"));
 				Thread.sleep(2000);
 
 				asrt.assertTrue(base.isExists(LoginPageObj.Edt_AlertText("Convert to Advance")),"The user is not able to view the payment methods");
@@ -1614,9 +1615,7 @@ public ReturnDetails ReturnMultipleProductsWithDetails(String ReceiptNo, List<St
 			System.out.println("Selected sku " + Sku);
 //			Thread.sleep(3000);
 //			base.excuteJsClick(LoginPageObj.Ele_ErrorMessage("width48 height48 buttonIcon center iconShop"));
-			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton expandedNavButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
-			Thread.sleep(2000);
-			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Transaction("h5 textLeft centerY", "Transaction"));
+			this.HamBurgerButtonClick("iconShop");
  
 			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
 			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_AddtoCart("h1 marginBottom0 button-content-abc primaryFontColor"));
@@ -1661,21 +1660,17 @@ public ReturnDetails ReturnMultipleProductsWithDetails(String ReceiptNo, List<St
 			}
 
 			AvailableProducts.remove(Sku);
-
+      
 			if (!SkuCategorized) {
 				System.out.println("SKU not matched with any category or limit reached: " + Sku);
 			}
-
+			this.HamBurgerButtonClick("iconShop");
 			if (DiamondWithPlatinumSku.size() >= skuCountPerCategory &&
 					DualTonePlatinumSku.size() >= skuCountPerCategory &&
 					NormalPlatinumSku.size() >= skuCountPerCategory) {
 				System.out.println("All " + skuCountPerCategory + " SKUs per type collected.");
 				break;
 			}
-
-			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton expandedNavButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
-			Thread.sleep(2000);
-			base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Transaction("h5 textLeft centerY", "Transaction"));
 		}
 		// Final categorized map
 		Map<String, List<String>> ResultMap = new LinkedHashMap<>();
@@ -1873,4 +1868,32 @@ public ReturnDetails ReturnMultipleProductsWithDetails(String ReceiptNo, List<St
 
 		return DualTonePlatinumSku;
 	}
+	
+	///<Summary>
+		///Method to click on the Hamburger Icon
+		///@Author: Gokul.P
+		///</Summary>
+		public void HamBurgerButtonClick(String NavigationIcons) throws InterruptedException
+		{
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+			wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
+	     try
+	     {
+			if (wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(NormalSaleGoldAndSilverObj.Ele_Purchase("customNavItems"))) != null)
+			{
+				Thread.sleep(3000);		
+				base.ClickCondition(NormalSalesReturnGoldSilverReturnSaleCounterObj.Txt_Sku(NavigationIcons));
+				wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("loader")));
+			}else
+			{
+				base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
+				Thread.sleep(3000);
+				base.ClickCondition(NormalSalesReturnGoldSilverReturnSaleCounterObj.Txt_Sku(NavigationIcons));
+			}}catch(Exception e) {
+			
+				base.buttonClick(NormalSaleGoldAndSilverObj.Btn_Estimation("headerSplitViewToggleButton iconGlobalNavButton win-splitviewpanetoggle win-disposable"));
+				Thread.sleep(3000);
+				base.ClickCondition(NormalSalesReturnGoldSilverReturnSaleCounterObj.Txt_Sku(NavigationIcons));
+			}
+   }
 }
